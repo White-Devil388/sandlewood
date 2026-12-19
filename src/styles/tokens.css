@@ -1,0 +1,51 @@
+:root {
+  /* Surfaces */
+  --cream: #F2F5E3;
+  --paper: #F8FAEE;
+  --paper-edge: #E6ECCB;
+
+  /* Greens */
+  --forest: #2F5D3E;
+  --forest-deep: #1F4430;
+  --forest-ink: #24402F;
+  --leaf: #B8DB70;
+  --leaf-soft: #D7EAA6;
+  --leaf-border: #9CC45B;
+
+  /* Text */
+  --ink: #24402F;
+  --ink-muted: #5B7561;
+  --on-forest: #F2F5E3;
+  --on-forest-muted: #C9D9BE;
+
+  /* Natural accents (sparingly, product-related only) */
+  --sandalwood: #8A5A3B;
+  --amber: #C98A2B;
+  --star: #E3B341;
+
+  /* UI */
+  --whatsapp: #25D366;
+  --danger: #C4573A;
+
+  /* Effects */
+  --card-shadow: 0 10px 30px rgba(36, 64, 47, 0.10);
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --container-max: 1420px;
+  --nav-height: 76px;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-navbar: 60;
+  --z-progress: 70;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-preloader: 100;
+}

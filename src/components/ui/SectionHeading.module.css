@@ -1,0 +1,29 @@
+.wrapper {
+  max-width: 880px;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.titleRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.65rem;
+  max-width: 100%;
+}
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.intro {
+  font-size: clamp(0.95rem, 1.05vw, 1.04rem);
+}

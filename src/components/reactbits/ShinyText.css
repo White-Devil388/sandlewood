@@ -1,0 +1,33 @@
+.shinyText {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    currentColor 0%,
+    currentColor 38%,
+    var(--leaf) 50%,
+    currentColor 62%,
+    currentColor 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rbShine 5s linear infinite;
+}
+
+@keyframes rbShine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shinyText {
+    animation: none;
+    background: none;
+    color: inherit;
+  }
+}

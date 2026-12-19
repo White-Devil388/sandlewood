@@ -1,0 +1,114 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.72rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  white-space: nowrap;
+}
+
+.btn svg {
+  transition: transform 0.22s ease;
+}
+
+.btn:hover svg.arrowIcon {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.primary {
+  background-color: var(--forest);
+  color: var(--on-forest);
+}
+
+.primary:hover {
+  background-color: var(--forest-deep);
+}
+
+.leaf {
+  background-color: var(--leaf);
+  color: var(--forest-ink);
+}
+
+.leaf:hover {
+  background-color: var(--leaf-soft);
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid var(--forest);
+  color: var(--forest-ink);
+}
+
+.outline:hover {
+  background: var(--leaf-soft);
+}
+
+.outline-sm {
+  min-height: 36px;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.82rem;
+  background: transparent;
+  border: 1px solid var(--forest);
+  color: var(--forest-ink);
+}
+
+.outline-sm:hover {
+  background: var(--leaf-soft);
+}
+
+.price {
+  min-height: 36px;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+.whatsapp {
+  background-color: var(--whatsapp);
+  color: #062112;
+  font-weight: 600;
+}
+
+.whatsapp:hover {
+  background-color: #20bd5a;
+}
+
+.full {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.sm {
+  min-height: 40px;
+  padding: 0.48rem 1.15rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .mobileFull {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 0.65rem 1.2rem;
+  }
+}

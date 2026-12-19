@@ -24,16 +24,19 @@ export const productDropdownItems = [
     to: '/products?division=red-sandalwood',
     label: 'Red Sandalwood',
     botanical: 'Pterocarpus santalinus',
+    image: '/images/red-sandalwood-logs.jpg',
   },
   {
     to: '/products?division=white-sandalwood',
     label: 'White Sandalwood',
     botanical: 'Santalum album',
+    image: '/images/white-sandalwood-oil.jpg',
   },
   {
     to: '/products?division=oud',
     label: 'Agarwood / Oud',
     botanical: 'Aquilaria malaccensis',
+    image: '/images/agarwood-oud-chips.jpg',
   },
 ];
 
@@ -128,28 +131,54 @@ export default function Navbar() {
 
                     <AnimatePresence>
                       {productsOpen && (
-                        <motion.div
-                          className={styles.dropdown}
-                          initial={reduced ? false : { opacity: 0, y: -6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={reduced ? undefined : { opacity: 0, y: -6 }}
-                          transition={{ duration: 0.18 }}
-                          role="menu"
-                          aria-label="Product divisions"
-                        >
-                          {productDropdownItems.map((sub) => (
-                            <Link
-                              key={sub.label}
-                              to={sub.to}
-                              role="menuitem"
-                              className={styles.dropdownLink}
-                              onClick={handleNavClick}
-                            >
-                              <span className={styles.dropdownTitle}>{sub.label}</span>
-                              <span className={styles.dropdownSub}>{sub.botanical}</span>
-                            </Link>
-                          ))}
-                        </motion.div>
+                        <div className={styles.dropdownHost}>
+                          <motion.div
+                            className={styles.dropdown}
+                            initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={reduced ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
+                            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            role="menu"
+                            aria-label="Product divisions"
+                          >
+                            <div className={styles.dropdownHeader}>
+                              <span className={styles.dropdownEyebrow}>
+                                Explore Our Product Divisions
+                              </span>
+                              <Link
+                                to="/products"
+                                className={styles.dropdownAllLink}
+                                onClick={handleNavClick}
+                              >
+                                view all products
+                              </Link>
+                            </div>
+
+                            <div className={styles.dropdownGrid}>
+                              {productDropdownItems.map((sub) => (
+                                <Link
+                                  key={sub.label}
+                                  to={sub.to}
+                                  role="menuitem"
+                                  className={styles.dropdownLink}
+                                  onClick={handleNavClick}
+                                >
+                                  <img
+                                    src={sub.image}
+                                    alt={sub.label}
+                                    className={styles.dropdownThumb}
+                                  />
+                                  <span className={styles.dropdownTitle}>{sub.label}</span>
+                                  <span className={styles.dropdownSub}>{sub.botanical}</span>
+                                  <span className={styles.dropdownCta}>
+                                    view products
+                                    <ArrowRight size={13} aria-hidden="true" />
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        </div>
                       )}
                     </AnimatePresence>
                   </div>

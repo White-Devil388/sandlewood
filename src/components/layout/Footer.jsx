@@ -24,13 +24,34 @@ export default function Footer() {
   return (
     <>
       <div className={styles.landscapeStrip}>
-        <SafeImage
-          src="/images/plantation-kolhapur.jpg"
-          alt="Sandalwood plantation landscape"
-          className={styles.landscapeImg}
-        />
+        <div className={styles.trioGrid}>
+          <div className={styles.trioPanel}>
+            <SafeImage
+              src="/images/red-sandalwood-logs.jpg"
+              alt="Red Sandalwood heartwood logs"
+              className={styles.landscapeImg}
+            />
+            <span className={styles.trioLabel}>Red Sandalwood</span>
+          </div>
+          <div className={styles.trioPanel}>
+            <SafeImage
+              src="/images/white-sandalwood-logs.jpg"
+              alt="White Sandalwood heartwood logs"
+              className={styles.landscapeImg}
+            />
+            <span className={styles.trioLabel}>White Sandalwood</span>
+          </div>
+          <div className={styles.trioPanel}>
+            <SafeImage
+              src="/images/agarwood-oud-chips.jpg"
+              alt="Agarwood Oud resin chips"
+              className={styles.landscapeImg}
+            />
+            <span className={styles.trioLabel}>Agarwood / Oud</span>
+          </div>
+        </div>
         <div className={styles.landscapeFade} aria-hidden="true" />
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 3 }}>
           <TornEdge position="bottom" color="var(--forest-deep)" variant={2} />
         </div>
       </div>

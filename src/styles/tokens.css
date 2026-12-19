@@ -1,8 +1,8 @@
 :root {
-  /* Surfaces — Warm Sandalwood Ivory & Paper */
-  --cream: #FBF4EE;
-  --paper: #FFF9F5;
-  --paper-edge: #ECDCD0;
+  /* Surfaces — Warm Sandalwood Cream */
+  --cream: #F2E3D0;
+  --paper: #F7ECDE;
+  --paper-edge: #E3CEB4;
 
   /* Red Sandalwood Heartwood & Carved Wood Accents */
   --forest: #6E231D;         /* Primary Red Sandalwood Heartwood */
@@ -15,7 +15,7 @@
   /* Text */
   --ink: #3B1814;
   --ink-muted: #785147;
-  --on-forest: #FBF4EE;
+  --on-forest: #F7ECDE;
   --on-forest-muted: #E8CFC4;
 
   /* Natural accents */

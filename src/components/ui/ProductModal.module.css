@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: rgba(31, 68, 48, 0.72);
+  background: rgba(58, 18, 14, 0.76);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;

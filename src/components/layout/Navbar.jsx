@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Menu } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 import Button from '../ui/Button';
 import WhatsAppButton from '../ui/WhatsAppButton';
@@ -12,11 +12,29 @@ import styles from './Navbar.module.css';
 export const navItems = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
-  { to: '/products', label: 'Products' },
+  { to: '/products', label: 'Products', hasDropdown: true },
   { to: '/plantation', label: 'Plantation' },
   { to: '/quality-export', label: 'Quality & Export' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact' },
+];
+
+export const productDropdownItems = [
+  {
+    to: '/products?division=red-sandalwood',
+    label: 'Red Sandalwood',
+    botanical: 'Pterocarpus santalinus',
+  },
+  {
+    to: '/products?division=white-sandalwood',
+    label: 'White Sandalwood',
+    botanical: 'Santalum album',
+  },
+  {
+    to: '/products?division=oud',
+    label: 'Agarwood / Oud',
+    botanical: 'Aquilaria malaccensis',
+  },
 ];
 
 export default function Navbar() {
@@ -24,6 +42,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
 
   const hasPhotoHero = navItems.some((item) => item.to === pathname);
   const overDarkHero = hasPhotoHero && !scrolled;
@@ -35,9 +54,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    setProductsOpen(false);
+  }, [pathname]);
+
   const openMobileMenu = useCallback(() => setMobileOpen(true), []);
   const closeMobileMenu = useCallback(() => setMobileOpen(false), []);
   const handleNavClick = useCallback(() => {
+    setProductsOpen(false);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
@@ -54,32 +78,111 @@ export default function Navbar() {
           </Link>
 
           <nav className={styles.nav} aria-label="Main navigation">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={handleNavClick}
-                className={({ isActive }) =>
-                  `${styles.link} ${
-                    overDarkHero ? styles.linkOnHero : styles.linkOnPaper
-                  } ${isActive ? styles.active : ''}`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId={reduced ? undefined : 'nav-active-bar'}
-                        className={styles.activeBar}
-                        transition={{ duration: 0.24 }}
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
+            {navItems.map((item) => {
+              if (item.hasDropdown) {
+                return (
+                  <div
+                    key={item.to}
+                    className={styles.navItemWrap}
+                    onMouseEnter={() => setProductsOpen(true)}
+                    onMouseLeave={() => setProductsOpen(false)}
+                    onFocus={() => setProductsOpen(true)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setProductsOpen(false);
+                      }
+                    }}
+                  >
+                    <NavLink
+                      to={item.to}
+                      onClick={handleNavClick}
+                      className={({ isActive }) =>
+                        `${styles.link} ${
+                          overDarkHero ? styles.linkOnHero : styles.linkOnPaper
+                        } ${isActive ? styles.active : ''}`
+                      }
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+                      aria-expanded={productsOpen}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            size={14}
+                            aria-hidden="true"
+                            style={{
+                              transform: productsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                              transition: 'transform 0.2s ease',
+                            }}
+                          />
+                          {isActive && (
+                            <motion.span
+                              layoutId={reduced ? undefined : 'nav-active-bar'}
+                              className={styles.activeBar}
+                              transition={{ duration: 0.24 }}
+                            />
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+
+                    <AnimatePresence>
+                      {productsOpen && (
+                        <motion.div
+                          className={styles.dropdown}
+                          initial={reduced ? false : { opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduced ? undefined : { opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18 }}
+                          role="menu"
+                          aria-label="Product divisions"
+                        >
+                          {productDropdownItems.map((sub) => (
+                            <Link
+                              key={sub.label}
+                              to={sub.to}
+                              role="menuitem"
+                              className={styles.dropdownLink}
+                              onClick={handleNavClick}
+                            >
+                              <span className={styles.dropdownTitle}>{sub.label}</span>
+                              <span className={styles.dropdownSub}>{sub.botanical}</span>
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={handleNavClick}
+                  className={({ isActive }) =>
+                    `${styles.link} ${
+                      overDarkHero ? styles.linkOnHero : styles.linkOnPaper
+                    } ${isActive ? styles.active : ''}`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <motion.span
+                          layoutId={reduced ? undefined : 'nav-active-bar'}
+                          className={styles.activeBar}
+                          transition={{ duration: 0.24 }}
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
 
           <div className={styles.actions}>

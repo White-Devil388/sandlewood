@@ -65,7 +65,7 @@ export default function QuoteBand() {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, var(--paper) 0%, rgba(248,250,238,0.15) 55%, transparent 100%)',
+            background: 'linear-gradient(180deg, var(--paper) 0%, rgba(255,249,245,0.18) 55%, transparent 100%)',
           }}
         />
         <div style={{ position: 'absolute', bottom: -1, left: 0, right: 0 }}>

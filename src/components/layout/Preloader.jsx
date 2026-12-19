@@ -42,7 +42,7 @@ export default function Preloader() {
               width="58"
               height="58"
               rx="14"
-              stroke="#2F5D3E"
+              stroke="#6E231D"
               strokeWidth="1.6"
               initial={{ pathLength: 0, opacity: 0.4 }}
               animate={{ pathLength: 1, opacity: 1 }}
@@ -50,7 +50,7 @@ export default function Preloader() {
             />
             <motion.path
               d="M32 12C25 18 21 25 21 32C21 38.5 25.5 43.5 32 45.5C38.5 43.5 43 38.5 43 32C43 25 39 18 32 12Z"
-              stroke="#2F5D3E"
+              stroke="#6E231D"
               strokeWidth="1.9"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -58,7 +58,7 @@ export default function Preloader() {
             />
             <motion.path
               d="M32 17V50M32 29L25.5 23.5M32 35.5L38.5 30"
-              stroke="#9CC45B"
+              stroke="#C98A63"
               strokeWidth="1.7"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}

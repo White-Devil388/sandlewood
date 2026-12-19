@@ -13,19 +13,19 @@ export default function WhatsAppFloat() {
 
   const sharedStyle = {
     position: 'fixed',
-    bottom: '1.35rem',
-    right: '1.35rem',
+    bottom: 'clamp(0.85rem, 2.5vw, 1.35rem)',
+    right: 'clamp(0.85rem, 2.5vw, 1.35rem)',
     zIndex: 'var(--z-sticky)',
-    height: '48px',
-    padding: '0 1.15rem',
+    height: '44px',
+    padding: '0 1rem',
     borderRadius: '999px',
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '0.5rem',
+    gap: '0.45rem',
     background: 'var(--whatsapp)',
     color: '#062112',
     fontWeight: 600,
-    fontSize: '0.88rem',
+    fontSize: '0.86rem',
     boxShadow: '0 10px 24px rgba(31, 68, 48, 0.25)',
   };
 

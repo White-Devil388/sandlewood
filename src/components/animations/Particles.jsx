@@ -48,7 +48,7 @@ export default function Particles({ count = 16 }) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(184, 219, 112, ${p.alpha})`;
+        ctx.fillStyle = `rgba(227, 168, 124, ${p.alpha})`;
         ctx.fill();
       }
       animationId = requestAnimationFrame(render);

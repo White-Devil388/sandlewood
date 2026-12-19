@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { Sprout, MapPin, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/sections/PageHero';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -90,56 +89,31 @@ export default function Plantation() {
             </div>
 
             <div
-              ref={formCardRef}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '2rem',
                 borderRadius: 'var(--radius-card)',
-                background: 'var(--cream)',
+                overflow: 'hidden',
                 border: '1px solid var(--leaf-border)',
+                boxShadow: 'var(--card-shadow)',
+                background: 'var(--forest-deep)',
+                aspectRatio: '16 / 9',
               }}
             >
-              <svg width="200" height="200" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-                <motion.path
-                  d="M90 155V62"
-                  stroke="#2F5D3E"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={reduced ? false : { pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.05, ease: 'easeOut' }}
-                />
-                <motion.path
-                  d="M90 112C68 106 54 90 54 68C74 70 86 84 90 112Z"
-                  stroke="#2F5D3E"
-                  strokeWidth="2.2"
-                  fill="rgba(184, 219, 112, 0.45)"
-                  initial={reduced ? false : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.85, delay: 0.3 }}
-                />
-                <motion.path
-                  d="M90 96C112 90 126 74 126 52C106 54 94 68 90 96Z"
-                  stroke="#2F5D3E"
-                  strokeWidth="2.2"
-                  fill="rgba(184, 219, 112, 0.45)"
-                  initial={reduced ? false : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.85, delay: 0.5 }}
-                />
-                <motion.path
-                  d="M90 62C78 44 82 26 90 18C98 26 102 44 90 62Z"
-                  stroke="#2F5D3E"
-                  strokeWidth="2.2"
-                  fill="rgba(184, 219, 112, 0.65)"
-                  initial={reduced ? false : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.7 }}
-                />
-                <path d="M44 156H136" stroke="#9CC45B" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
+              <video
+                src="/videos/plantation-aerial.mp4"
+                poster="/images/plantation-kolhapur.jpg"
+                autoPlay={!reduced}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Aerial view of Sandalwood plantation"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
             </div>
           </div>
         </div>

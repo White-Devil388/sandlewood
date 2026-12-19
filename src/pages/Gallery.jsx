@@ -135,7 +135,7 @@ export default function Gallery() {
                       inset: 'auto 0 0 0',
                       padding: '2rem 1rem 0.9rem',
                       background:
-                        'linear-gradient(180deg, transparent 0%, rgba(20, 42, 29, 0.88) 100%)',
+                        'linear-gradient(180deg, transparent 0%, rgba(58, 18, 14, 0.88) 100%)',
                     }}
                   >
                     <div

@@ -408,7 +408,7 @@ export default function Home() {
                       position: 'absolute',
                       inset: 'auto 0 0 0',
                       padding: '2rem 1rem 0.9rem',
-                      background: 'linear-gradient(180deg, transparent 0%, rgba(20, 42, 29, 0.88) 100%)',
+                      background: 'linear-gradient(180deg, transparent 0%, rgba(58, 18, 14, 0.88) 100%)',
                     }}
                   >
                     <div style={{ fontSize: '0.7rem', color: 'var(--leaf)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>

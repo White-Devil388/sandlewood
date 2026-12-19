@@ -32,7 +32,7 @@ export default function SafeImage({
           ...style,
         }}
       >
-        <Leaf size={24} color="#2F5D3E" aria-hidden="true" />
+        <Leaf size={24} color="#6E231D" aria-hidden="true" />
         <span
           style={{
             fontFamily: 'var(--font-display)',

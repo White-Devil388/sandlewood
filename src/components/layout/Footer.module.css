@@ -18,8 +18,8 @@
   background: linear-gradient(
     180deg,
     var(--cream) 0%,
-    rgba(242, 245, 227, 0.45) 38%,
-    rgba(31, 68, 48, 0.35) 100%
+    rgba(251, 244, 238, 0.45) 38%,
+    rgba(74, 21, 17, 0.38) 100%
   );
   pointer-events: none;
 }

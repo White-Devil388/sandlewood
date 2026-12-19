@@ -1,25 +1,25 @@
 :root {
-  /* Surfaces */
-  --cream: #F2F5E3;
-  --paper: #F8FAEE;
-  --paper-edge: #E6ECCB;
+  /* Surfaces — Warm Sandalwood Ivory & Paper */
+  --cream: #FBF4EE;
+  --paper: #FFF9F5;
+  --paper-edge: #ECDCD0;
 
-  /* Greens */
-  --forest: #2F5D3E;
-  --forest-deep: #1F4430;
-  --forest-ink: #24402F;
-  --leaf: #B8DB70;
-  --leaf-soft: #D7EAA6;
-  --leaf-border: #9CC45B;
+  /* Red Sandalwood Heartwood & Carved Wood Accents */
+  --forest: #6E231D;         /* Primary Red Sandalwood Heartwood */
+  --forest-deep: #4A1511;    /* Deepest Red Sandalwood Bark / Footer */
+  --forest-ink: #3B1814;     /* Rich Sandalwood Ink on Light */
+  --leaf: #E3A87C;           /* Warm Carved Sandalwood Highlight */
+  --leaf-soft: #F3D6BE;      /* Soft Hover Tint & Badges */
+  --leaf-border: #C98A63;    /* Thin Carved-Wood Card Outlines */
 
   /* Text */
-  --ink: #24402F;
-  --ink-muted: #5B7561;
-  --on-forest: #F2F5E3;
-  --on-forest-muted: #C9D9BE;
+  --ink: #3B1814;
+  --ink-muted: #785147;
+  --on-forest: #FBF4EE;
+  --on-forest-muted: #E8CFC4;
 
-  /* Natural accents (sparingly, product-related only) */
-  --sandalwood: #8A5A3B;
+  /* Natural accents */
+  --sandalwood: #8B2E24;
   --amber: #C98A2B;
   --star: #E3B341;
 
@@ -28,7 +28,7 @@
   --danger: #C4573A;
 
   /* Effects */
-  --card-shadow: 0 10px 30px rgba(36, 64, 47, 0.10);
+  --card-shadow: 0 10px 30px rgba(74, 21, 17, 0.11);
   --radius-card: 18px;
   --radius-pill: 999px;
 

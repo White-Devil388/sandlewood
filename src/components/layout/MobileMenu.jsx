@@ -7,7 +7,7 @@ import Button from '../ui/Button';
 import WhatsAppButton from '../ui/WhatsAppButton';
 import { useLockBody } from '../../hooks/useLockBody';
 import { useReducedMotion } from '../animations/useReducedMotion';
-import { navItems } from './Navbar';
+import { navItems, productDropdownItems } from './Navbar';
 import styles from './MobileMenu.module.css';
 
 export default function MobileMenu({ open, onClose }) {
@@ -70,6 +70,35 @@ export default function MobileMenu({ open, onClose }) {
                   <span>{item.label}</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </NavLink>
+                {item.hasDropdown && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      paddingLeft: '1rem',
+                      gap: '0.2rem',
+                      marginBottom: '0.35rem',
+                    }}
+                  >
+                    {productDropdownItems.map((sub) => (
+                      <NavLink
+                        key={sub.label}
+                        to={sub.to}
+                        onClick={() => {
+                          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                          onClose();
+                        }}
+                        style={{
+                          padding: '0.45rem 0.5rem',
+                          fontSize: '0.95rem',
+                          color: 'var(--leaf)',
+                        }}
+                      >
+                        ↳ {sub.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </nav>

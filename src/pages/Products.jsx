@@ -19,7 +19,9 @@ export default function Products() {
   const reduced = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = searchParams.get('category') || 'all';
+  const initialDiv = searchParams.get('division') || 'all';
   const [category, setCategory] = useState(initialCat);
+  const [division, setDivision] = useState(initialDiv);
   const [subType, setSubType] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery, 220);
@@ -28,10 +30,26 @@ export default function Products() {
   const triggerRef = useRef(null);
   const catalogTopRef = useRef(null);
 
+  const divisionLabels = {
+    'red-sandalwood': 'Red Sandalwood (Pterocarpus santalinus)',
+    'white-sandalwood': 'White Sandalwood (Santalum album)',
+    oud: 'Agarwood / Oud (Aquilaria malaccensis)',
+  };
+
   useEffect(() => {
     const paramCat = searchParams.get('category');
-    if (paramCat && mainCategories.some((c) => c.id === paramCat)) {
+    const paramDiv = searchParams.get('division');
+    if (paramDiv) {
+      setDivision(paramDiv);
+      setCategory('all');
+      setSubType('all');
+    } else if (paramCat && mainCategories.some((c) => c.id === paramCat)) {
       setCategory(paramCat);
+      setDivision('all');
+      setSubType('all');
+    } else {
+      setCategory('all');
+      setDivision('all');
     }
   }, [searchParams]);
 
@@ -39,15 +57,16 @@ export default function Products() {
     const q = debouncedQuery.trim().toLowerCase();
     return products.filter((item) => {
       const matchCategory = category === 'all' || item.category === category;
+      const matchDivision = division === 'all' || item.division === division;
       const matchType = subType === 'all' || item.type === subType;
       const matchSearch =
         !q ||
         item.name.toLowerCase().includes(q) ||
         (item.botanicalName && item.botanicalName.toLowerCase().includes(q)) ||
         item.shortDescription.toLowerCase().includes(q);
-      return matchCategory && matchType && matchSearch;
+      return matchCategory && matchDivision && matchType && matchSearch;
     });
-  }, [category, subType, debouncedQuery]);
+  }, [category, division, subType, debouncedQuery]);
 
   const {
     currentPage,
@@ -61,11 +80,12 @@ export default function Products() {
 
   useEffect(() => {
     resetPage();
-  }, [category, subType, debouncedQuery, resetPage]);
+  }, [category, division, subType, debouncedQuery, resetPage]);
 
   const handleCategoryChange = useCallback(
     (catId) => {
       setCategory(catId);
+      setDivision('all');
       if (catId === 'all') {
         setSearchParams({});
       } else {
@@ -81,6 +101,7 @@ export default function Products() {
 
   const resetFilters = useCallback(() => {
     setCategory('all');
+    setDivision('all');
     setSubType('all');
     setSearchQuery('');
     setSearchParams({});
@@ -145,7 +166,7 @@ export default function Products() {
               style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}
             >
               {mainCategories.map((cat) => {
-                const active = category === cat.id;
+                const active = division === 'all' && category === cat.id;
                 return (
                   <button
                     key={cat.id}
@@ -241,6 +262,14 @@ export default function Products() {
             </div>
 
             <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              {division !== 'all' && divisionLabels[division] ? (
+                <>
+                  <strong style={{ color: 'var(--forest)' }}>
+                    {divisionLabels[division]}
+                  </strong>{' '}
+                  ·{' '}
+                </>
+              ) : null}
               Showing {paginatedItems.length} of {filteredProducts.length} items
             </span>
           </div>

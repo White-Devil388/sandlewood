@@ -29,31 +29,31 @@ export default function BotanicalSprig({
         d="M36 71C28 55 34 42 48 40C47 54 44 64 36 71Z"
         stroke={color}
         strokeWidth="1.4"
-        fill="rgba(184, 219, 112, 0.18)"
+        fill="rgba(227, 168, 124, 0.22)"
       />
       <path
         d="M64 53C56 37 62 24 76 22C75 36 72 46 64 53Z"
         stroke={color}
         strokeWidth="1.4"
-        fill="rgba(184, 219, 112, 0.18)"
+        fill="rgba(227, 168, 124, 0.22)"
       />
       <path
         d="M92 36C85 21 91 9 104 8C103 21 100 30 92 36Z"
         stroke={color}
         strokeWidth="1.4"
-        fill="rgba(184, 219, 112, 0.18)"
+        fill="rgba(227, 168, 124, 0.22)"
       />
       <path
         d="M54 60C68 62 80 70 84 82C70 81 60 72 54 60Z"
         stroke={color}
         strokeWidth="1.4"
-        fill="rgba(184, 219, 112, 0.15)"
+        fill="rgba(227, 168, 124, 0.18)"
       />
       <path
         d="M84 41C98 43 110 51 114 63C100 62 90 53 84 41Z"
         stroke={color}
         strokeWidth="1.4"
-        fill="rgba(184, 219, 112, 0.15)"
+        fill="rgba(227, 168, 124, 0.18)"
       />
     </svg>
   );

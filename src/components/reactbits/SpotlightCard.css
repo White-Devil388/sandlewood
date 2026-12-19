@@ -13,7 +13,7 @@
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--spot-x) var(--spot-y),
-    rgba(184, 219, 112, 0.22),
+    rgba(227, 168, 124, 0.28),
     transparent 65%
   );
   opacity: var(--spot-opacity);

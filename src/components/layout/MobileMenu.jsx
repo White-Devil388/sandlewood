@@ -5,6 +5,7 @@ import { ArrowRight, X } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 import Button from '../ui/Button';
 import WhatsAppButton from '../ui/WhatsAppButton';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { useLockBody } from '../../hooks/useLockBody';
 import { useReducedMotion } from '../animations/useReducedMotion';
 import { navItems, productDropdownItems } from './Navbar';
@@ -104,6 +105,7 @@ export default function MobileMenu({ open, onClose }) {
           </nav>
 
           <div className={styles.footerActions}>
+            <LanguageSwitcher variant="mobile" />
             <WhatsAppButton
               label="enquire on whatsapp"
               full

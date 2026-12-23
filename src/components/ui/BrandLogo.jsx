@@ -25,7 +25,7 @@ export default function BrandLogo({
 
       {showWordmark && (
         <span className={styles.wordmarkWrap}>
-          <span className={styles.wordmark} style={{ color: wordColor }}>
+          <span className={`${styles.wordmark} notranslate`} translate="no" style={{ color: wordColor }}>
             SK GLOBAL <span style={{ color: accentColor }}>EXPORTS</span>
           </span>
           {!compact && (

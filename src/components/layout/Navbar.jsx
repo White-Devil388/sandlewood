@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 import Button from '../ui/Button';
 import WhatsAppButton from '../ui/WhatsAppButton';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 import MobileMenu from './MobileMenu';
 import { useReducedMotion } from '../animations/useReducedMotion';
 import styles from './Navbar.module.css';
@@ -215,6 +216,7 @@ export default function Navbar() {
           </nav>
 
           <div className={styles.actions}>
+            <LanguageSwitcher tone={overDarkHero ? 'light' : 'dark'} />
             <WhatsAppButton
               size="sm"
               label="whatsapp"

@@ -124,3 +124,16 @@
 .waLink:hover {
   color: var(--forest-deep);
 }
+
+@media (max-width: 420px) {
+  .body {
+    padding: 1rem;
+  }
+  .footerRow {
+    gap: 0.5rem;
+  }
+  .pricePill {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.8rem;
+  }
+}

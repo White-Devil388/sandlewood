@@ -1,3 +1,4 @@
+import { memo, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -8,7 +9,7 @@ import { buildProductWhatsAppMessage, buildWhatsAppLink, hasConfiguredWhatsApp }
 import { useReducedMotion } from '../animations/useReducedMotion';
 import styles from './ProductCard.module.css';
 
-export default function ProductCard({
+function ProductCard({
   product,
   onViewDetails,
   showWhatsAppLink = false,
@@ -16,15 +17,31 @@ export default function ProductCard({
 }) {
   const reduced = useReducedMotion();
   const navigate = useNavigate();
-  const packagingSummary =
-    product.packaging && product.packaging.length > 0
+
+  const packagingSummary = useMemo(() => {
+    return product.packaging && product.packaging.length > 0
       ? product.packaging.slice(0, 2).join(' · ')
       : null;
+  }, [product.packaging]);
 
-  const waConfigured = hasConfiguredWhatsApp();
-  const waHref = waConfigured
-    ? buildWhatsAppLink(buildProductWhatsAppMessage(product.name))
-    : null;
+  const waConfigured = useMemo(() => hasConfiguredWhatsApp(), []);
+  const waHref = useMemo(
+    () => (waConfigured ? buildWhatsAppLink(buildProductWhatsAppMessage(product.name)) : null),
+    [waConfigured, product.name]
+  );
+
+  const handleDetailsClick = useCallback(
+    (e) => {
+      onViewDetails(product, e.currentTarget);
+    },
+    [onViewDetails, product]
+  );
+
+  const handleWhatsAppNavigate = useCallback(() => {
+    navigate('/contact', {
+      state: { preselectedProduct: product.name, whatsappPlaceholder: true },
+    });
+  }, [navigate, product.name]);
 
   return (
     <motion.article
@@ -65,7 +82,7 @@ export default function ProductCard({
             <div className={styles.footerRow}>
               <Button
                 variant="outline-sm"
-                onClick={(e) => onViewDetails(product, e.currentTarget)}
+                onClick={handleDetailsClick}
                 aria-label={`More details for ${product.name}`}
               >
                 <span>more details</span>
@@ -89,11 +106,7 @@ export default function ProductCard({
                 <button
                   type="button"
                   className={styles.waLink}
-                  onClick={() =>
-                    navigate('/contact', {
-                      state: { preselectedProduct: product.name, whatsappPlaceholder: true },
-                    })
-                  }
+                  onClick={handleWhatsAppNavigate}
                 >
                   <MessageCircle size={14} aria-hidden="true" />
                   <span>enquire on whatsapp</span>
@@ -106,3 +119,5 @@ export default function ProductCard({
     </motion.article>
   );
 }
+
+export default memo(ProductCard);

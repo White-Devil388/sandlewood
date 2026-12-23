@@ -6,14 +6,22 @@ import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import PageHero from '../components/sections/PageHero';
 import ProductCard from '../components/ui/ProductCard';
 import Button from '../components/ui/Button';
-import WhatsAppCTA from '../components/sections/WhatsAppCTA';
 import { products } from '../data/products';
 import { mainCategories, subFilters } from '../data/categories';
 import { useReducedMotion } from '../components/animations/useReducedMotion';
 import { usePagination } from '../hooks/usePagination';
+import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 import { useDebounce } from '../hooks/useDebounce';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const ProductModal = lazy(() => import('../components/ui/ProductModal'));
+const WhatsAppCTA = lazy(() => import('../components/sections/WhatsAppCTA'));
+
+const DIVISION_LABELS = {
+  'red-sandalwood': 'Red Sandalwood (Pterocarpus santalinus)',
+  'white-sandalwood': 'White Sandalwood (Santalum album)',
+  oud: 'Agarwood / Oud (Aquilaria malaccensis)',
+};
 
 export default function Products() {
   const reduced = useReducedMotion();
@@ -27,14 +35,9 @@ export default function Products() {
   const debouncedQuery = useDebounce(searchQuery, 220);
 
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [viewMode, setViewMode] = useLocalStorage('sk-products-view-mode', 'pagination');
   const triggerRef = useRef(null);
   const catalogTopRef = useRef(null);
-
-  const divisionLabels = {
-    'red-sandalwood': 'Red Sandalwood (Pterocarpus santalinus)',
-    'white-sandalwood': 'White Sandalwood (Santalum album)',
-    oud: 'Agarwood / Oud (Aquilaria malaccensis)',
-  };
 
   useEffect(() => {
     const paramCat = searchParams.get('category');
@@ -78,9 +81,25 @@ export default function Products() {
     resetPage,
   } = usePagination(filteredProducts, 6);
 
+  const {
+    visibleItems: infiniteItems,
+    hasMore: hasMoreInfinite,
+    loadMore: loadMoreInfinite,
+    reset: resetInfinite,
+    sentinelRef,
+  } = useInfiniteScroll(filteredProducts, 6);
+
+  const displayedProducts = viewMode === 'infinite' ? infiniteItems : paginatedItems;
+
+  const pageNumbers = useMemo(
+    () => Array.from({ length: totalPages }, (_, i) => i + 1),
+    [totalPages]
+  );
+
   useEffect(() => {
     resetPage();
-  }, [category, division, subType, debouncedQuery, resetPage]);
+    resetInfinite();
+  }, [category, division, subType, debouncedQuery, resetPage, resetInfinite]);
 
   const handleCategoryChange = useCallback(
     (catId) => {
@@ -120,12 +139,35 @@ export default function Products() {
     }, 30);
   }, []);
 
+  const handleSearchChange = useCallback((e) => {
+    setSearchQuery(e.target.value);
+  }, []);
+
   const handlePageSelect = useCallback(
     (page) => {
       goToPage(page);
       catalogTopRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     },
     [goToPage, reduced]
+  );
+
+  const handlePrevPage = useCallback(() => {
+    prevPage();
+    catalogTopRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }, [prevPage, reduced]);
+
+  const handleNextPage = useCallback(() => {
+    nextPage();
+    catalogTopRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }, [nextPage, reduced]);
+
+  const handleViewModeChange = useCallback(
+    (mode) => {
+      setViewMode(mode);
+      resetPage();
+      resetInfinite();
+    },
+    [setViewMode, resetPage, resetInfinite]
   );
 
   return (
@@ -209,7 +251,7 @@ export default function Products() {
                 id="product-search"
                 type="search"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={handleSearchChange}
                 placeholder="Search logs, oil, oud, botanical name..."
                 style={{
                   width: '100%',
@@ -261,24 +303,56 @@ export default function Products() {
               })}
             </div>
 
-            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
-              {division !== 'all' && divisionLabels[division] ? (
-                <>
-                  <strong style={{ color: 'var(--forest)' }}>
-                    {divisionLabels[division]}
-                  </strong>{' '}
-                  ·{' '}
-                </>
-              ) : null}
-              Showing {paginatedItems.length} of {filteredProducts.length} items
-            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+              <div
+                role="group"
+                aria-label="Product list mode"
+                style={{
+                  display: 'inline-flex',
+                  padding: '3px',
+                  borderRadius: 'var(--radius-pill)',
+                  background: 'var(--paper)',
+                  border: '1px solid var(--leaf-border)',
+                  gap: '2px',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleViewModeChange('pagination')}
+                  aria-pressed={viewMode === 'pagination'}
+                  style={modeBtnStyle(viewMode === 'pagination')}
+                >
+                  Pages
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleViewModeChange('infinite')}
+                  aria-pressed={viewMode === 'infinite'}
+                  style={modeBtnStyle(viewMode === 'infinite')}
+                >
+                  Scroll
+                </button>
+              </div>
+
+              <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                {division !== 'all' && DIVISION_LABELS[division] ? (
+                  <>
+                    <strong style={{ color: 'var(--forest)' }}>
+                      {DIVISION_LABELS[division]}
+                    </strong>{' '}
+                    ·{' '}
+                  </>
+                ) : null}
+                Showing {displayedProducts.length} of {filteredProducts.length} items
+              </span>
+            </div>
           </div>
 
-          {paginatedItems.length > 0 ? (
+          {displayedProducts.length > 0 ? (
             <>
               <motion.div layout={!reduced} className="grid-3">
                 <AnimatePresence mode="popLayout">
-                  {paginatedItems.map((product, idx) => (
+                  {displayedProducts.map((product, idx) => (
                     <ProductCard
                       key={product.id}
                       product={product}
@@ -290,7 +364,7 @@ export default function Products() {
                 </AnimatePresence>
               </motion.div>
 
-              {totalPages > 1 && (
+              {viewMode === 'pagination' && totalPages > 1 && (
                 <nav
                   aria-label="Product pagination"
                   style={{
@@ -304,13 +378,7 @@ export default function Products() {
                 >
                   <button
                     type="button"
-                    onClick={() => {
-                      prevPage();
-                      catalogTopRef.current?.scrollIntoView({
-                        behavior: reduced ? 'auto' : 'smooth',
-                        block: 'start',
-                      });
-                    }}
+                    onClick={handlePrevPage}
                     disabled={currentPage === 1}
                     aria-label="Previous page"
                     style={pageBtnStyle(false, currentPage === 1)}
@@ -319,7 +387,7 @@ export default function Products() {
                     <span>prev</span>
                   </button>
 
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  {pageNumbers.map((page) => (
                     <button
                       key={page}
                       type="button"
@@ -333,13 +401,7 @@ export default function Products() {
 
                   <button
                     type="button"
-                    onClick={() => {
-                      nextPage();
-                      catalogTopRef.current?.scrollIntoView({
-                        behavior: reduced ? 'auto' : 'smooth',
-                        block: 'start',
-                      });
-                    }}
+                    onClick={handleNextPage}
                     disabled={currentPage === totalPages}
                     aria-label="Next page"
                     style={pageBtnStyle(false, currentPage === totalPages)}
@@ -348,6 +410,28 @@ export default function Products() {
                     <ChevronRight size={16} />
                   </button>
                 </nav>
+              )}
+
+              {viewMode === 'infinite' && (
+                <div
+                  ref={sentinelRef}
+                  style={{
+                    marginTop: '2.25rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                    Showing {infiniteItems.length} of {filteredProducts.length} items
+                  </span>
+                  {hasMoreInfinite && (
+                    <Button variant="leaf" onClick={loadMoreInfinite}>
+                      load more products
+                    </Button>
+                  )}
+                </div>
               )}
             </>
           ) : (
@@ -400,14 +484,24 @@ export default function Products() {
         </div>
       </section>
 
-      <WhatsAppCTA />
-
       <Suspense fallback={null}>
+        <WhatsAppCTA />
         <ProductModal product={selectedProduct} onClose={handleCloseModal} />
       </Suspense>
     </>
   );
 }
+
+const modeBtnStyle = (active) => ({
+  minHeight: '30px',
+  paddingInline: '0.8rem',
+  borderRadius: 'var(--radius-pill)',
+  fontSize: '0.76rem',
+  fontWeight: 600,
+  background: active ? 'var(--forest)' : 'transparent',
+  color: active ? 'var(--on-forest)' : 'var(--ink-muted)',
+  transition: 'background-color 0.18s ease, color 0.18s ease',
+});
 
 const pageBtnStyle = (active, disabled) => ({
   minWidth: '42px',

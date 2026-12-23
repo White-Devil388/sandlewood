@@ -8,6 +8,7 @@ import WhatsAppButton from '../ui/WhatsAppButton';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import MobileMenu from './MobileMenu';
 import { useReducedMotion } from '../animations/useReducedMotion';
+import { useScrolled } from '../../hooks/useScrolled';
 import styles from './Navbar.module.css';
 
 export const navItems = [
@@ -44,19 +45,12 @@ export const productDropdownItems = [
 export default function Navbar() {
   const reduced = useReducedMotion();
   const { pathname } = useLocation();
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolled(36);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
 
   const hasPhotoHero = navItems.some((item) => item.to === pathname);
   const overDarkHero = hasPhotoHero && !scrolled;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setProductsOpen(false);

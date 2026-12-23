@@ -1,20 +1,21 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
 import SafeImage from '../components/ui/SafeImage';
 import PageHero from '../components/sections/PageHero';
 import Button from '../components/ui/Button';
-import WhatsAppCTA from '../components/sections/WhatsAppCTA';
 import { galleryCategories, galleryItems } from '../data/gallery';
 import { useReducedMotion } from '../components/animations/useReducedMotion';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 
 const Lightbox = lazy(() => import('../components/ui/Lightbox'));
+const WhatsAppCTA = lazy(() => import('../components/sections/WhatsAppCTA'));
 
 export default function Gallery() {
   const reduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const triggerRef = useRef(null);
 
   const filteredItems = useMemo(() => {
     return activeCategory === 'All'
@@ -36,8 +37,16 @@ export default function Gallery() {
     setLightboxIndex(null);
   }, []);
 
+  const handleOpenLightbox = useCallback((idx, el) => {
+    triggerRef.current = el || null;
+    setLightboxIndex(idx);
+  }, []);
+
   const handleCloseLightbox = useCallback(() => {
     setLightboxIndex(null);
+    setTimeout(() => {
+      triggerRef.current?.focus?.();
+    }, 30);
   }, []);
 
   return (
@@ -109,7 +118,7 @@ export default function Gallery() {
                   whileHover={reduced ? undefined : { y: -4, scale: 1.015 }}
                   whileTap={reduced ? undefined : { scale: 0.985 }}
                   transition={{ duration: 0.28 }}
-                  onClick={() => setLightboxIndex(idx)}
+                  onClick={(e) => handleOpenLightbox(idx, e.currentTarget)}
                   aria-label={`Open ${item.title} in lightbox`}
                   style={{
                     position: 'relative',
@@ -186,9 +195,8 @@ export default function Gallery() {
         </div>
       </section>
 
-      <WhatsAppCTA />
-
       <Suspense fallback={null}>
+        <WhatsAppCTA />
         <Lightbox
           items={visibleItems}
           index={lightboxIndex}

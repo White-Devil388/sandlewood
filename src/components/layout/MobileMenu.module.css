@@ -58,3 +58,13 @@
   flex-direction: column;
   gap: 0.7rem;
 }
+
+@media (max-width: 400px) {
+  .overlay {
+    padding: 1rem 1rem 1.75rem;
+  }
+  .link {
+    font-size: 1.4rem;
+    padding: 0.7rem 0.35rem;
+  }
+}

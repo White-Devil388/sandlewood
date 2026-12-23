@@ -190,7 +190,8 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .menuBtn {
@@ -205,7 +206,16 @@
   justify-content: center;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1320px) {
+  .nav {
+    gap: 0.85rem;
+  }
+  .link {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 1200px) {
   .nav,
   .actions {
     display: none;

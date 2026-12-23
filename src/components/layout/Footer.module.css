@@ -69,12 +69,37 @@
 
 @media (max-width: 640px) {
   .landscapeStrip {
-    height: 165px;
+    height: 155px;
   }
   .trioLabel {
-    padding: 0.22rem 0.55rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+    max-width: calc(100% - 0.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .landscapeStrip {
+    height: auto;
+  }
+  .trioGrid {
+    grid-template-columns: 1fr;
+  }
+  .trioPanel {
+    height: 120px;
+    border-right: none;
+    border-bottom: 1px solid rgba(242, 227, 208, 0.35);
+  }
+  .trioPanel:last-child {
+    border-bottom: none;
+  }
+  .trioLabel {
+    bottom: 0.75rem;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.75rem;
   }
 }
 
@@ -163,5 +188,10 @@
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
   }
 }

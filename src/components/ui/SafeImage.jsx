@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { Leaf } from 'lucide-react';
 
-export default function SafeImage({
+function SafeImage({
   src,
   alt,
   label,
@@ -10,6 +10,14 @@ export default function SafeImage({
   loading = 'lazy',
 }) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  const handleError = useCallback(() => {
+    setFailed(true);
+  }, []);
 
   if (!src || failed) {
     return (
@@ -62,9 +70,12 @@ export default function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       className={className}
       style={style}
-      onError={() => setFailed(true)}
+      onError={handleError}
     />
   );
 }
+
+export default memo(SafeImage);

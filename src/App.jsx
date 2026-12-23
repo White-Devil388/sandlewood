@@ -1,23 +1,12 @@
-import { Component, lazy, Suspense, useCallback, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { Component, useCallback, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Preloader from './components/layout/Preloader';
 import ScrollProgress from './components/layout/ScrollProgress';
 import WhatsAppFloat from './components/layout/WhatsAppFloat';
-import PageTransition from './components/layout/PageTransition';
-import PageLoader from './components/ui/PageLoader';
+import AppRoutes from './routes/AppRoutes';
 import { ScrollTrigger } from './utils/gsapSetup';
-
-import Home from './pages/Home';
-const About = lazy(() => import('./pages/About'));
-const Products = lazy(() => import('./pages/Products'));
-const Plantation = lazy(() => import('./pages/Plantation'));
-const QualityExport = lazy(() => import('./pages/QualityExport'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Contact = lazy(() => import('./pages/Contact'));
-const NotFound = lazy(() => import('./pages/NotFound'));
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -79,17 +68,7 @@ function ScrollToTop() {
   return null;
 }
 
-function RouteView({ children }) {
-  return (
-    <PageTransition>
-      <Suspense fallback={<PageLoader />}>{children}</Suspense>
-    </PageTransition>
-  );
-}
-
 export default function App() {
-  const location = useLocation();
-
   const handleExitComplete = useCallback(() => {
     scrollToTopInstant();
   }, []);
@@ -102,18 +81,7 @@ export default function App() {
       <Navbar />
 
       <main id="main-content">
-        <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<RouteView><Home /></RouteView>} />
-            <Route path="/about" element={<RouteView><About /></RouteView>} />
-            <Route path="/products" element={<RouteView><Products /></RouteView>} />
-            <Route path="/plantation" element={<RouteView><Plantation /></RouteView>} />
-            <Route path="/quality-export" element={<RouteView><QualityExport /></RouteView>} />
-            <Route path="/gallery" element={<RouteView><Gallery /></RouteView>} />
-            <Route path="/contact" element={<RouteView><Contact /></RouteView>} />
-            <Route path="*" element={<RouteView><NotFound /></RouteView>} />
-          </Routes>
-        </AnimatePresence>
+        <AppRoutes onExitComplete={handleExitComplete} />
       </main>
 
       <Footer />

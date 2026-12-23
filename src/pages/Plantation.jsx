@@ -37,6 +37,22 @@ export default function Plantation() {
 
   const formCardRef = useRef(null);
 
+  const handleSelectLocation = useCallback((locId) => {
+    setActiveLoc(locId);
+  }, []);
+
+  const handleTourReset = useCallback(() => {
+    setSubmitted(false);
+  }, []);
+
+  const handleTourField = useCallback(
+    (field) => (e) => {
+      const value = e.target.value;
+      setTourForm((prev) => ({ ...prev, [field]: value }));
+    },
+    []
+  );
+
   const handleTourSubmit = useCallback(
     (e) => {
       e.preventDefault();
@@ -146,7 +162,7 @@ export default function Plantation() {
                 <button
                   key={loc.id}
                   type="button"
-                  onClick={() => setActiveLoc(loc.id)}
+                  onClick={() => handleSelectLocation(loc.id)}
                   style={{
                     minHeight: '42px',
                     padding: '0.48rem 1.15rem',
@@ -308,7 +324,7 @@ export default function Plantation() {
                     This frontend preview has recorded your request locally. Please connect via
                     WhatsApp to confirm your visit date with our team.
                   </p>
-                  <Button variant="primary" onClick={() => setSubmitted(false)}>
+                  <Button variant="primary" onClick={handleTourReset}>
                     submit another request
                   </Button>
                 </div>
@@ -322,7 +338,7 @@ export default function Plantation() {
                       id="tour-name"
                       type="text"
                       value={tourForm.name}
-                      onChange={(e) => setTourForm({ ...tourForm, name: e.target.value })}
+                      onChange={handleTourField('name')}
                       style={inputStyle}
                       placeholder="Your name"
                     />
@@ -337,7 +353,7 @@ export default function Plantation() {
                       id="tour-contact"
                       type="text"
                       value={tourForm.phoneOrEmail}
-                      onChange={(e) => setTourForm({ ...tourForm, phoneOrEmail: e.target.value })}
+                      onChange={handleTourField('phoneOrEmail')}
                       style={inputStyle}
                       placeholder="Phone number or email"
                     />
@@ -352,7 +368,7 @@ export default function Plantation() {
                       id="tour-date"
                       type="date"
                       value={tourForm.preferredDate}
-                      onChange={(e) => setTourForm({ ...tourForm, preferredDate: e.target.value })}
+                      onChange={handleTourField('preferredDate')}
                       style={inputStyle}
                     />
                     {errors.preferredDate && <span style={errorStyle}>{errors.preferredDate}</span>}
@@ -366,7 +382,7 @@ export default function Plantation() {
                       id="tour-notes"
                       rows={3}
                       value={tourForm.notes}
-                      onChange={(e) => setTourForm({ ...tourForm, notes: e.target.value })}
+                      onChange={handleTourField('notes')}
                       style={inputStyle}
                       placeholder="Species or topics of interest"
                     />

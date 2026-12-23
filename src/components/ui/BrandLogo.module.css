@@ -52,3 +52,14 @@
     display: none;
   }
 }
+
+@media (max-width: 360px) {
+  .img {
+    height: 26px !important;
+    width: 50px !important;
+  }
+  .wordmark {
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+  }
+}

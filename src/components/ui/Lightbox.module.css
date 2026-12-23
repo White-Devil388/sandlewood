@@ -85,6 +85,19 @@
 }
 
 @media (max-width: 640px) {
+  .backdrop {
+    padding: 1rem;
+  }
+  .topBar {
+    left: 1rem;
+    right: 1rem;
+  }
+  .image {
+    max-height: 62vh;
+  }
+  .captionTitle {
+    font-size: 1.2rem;
+  }
   .navBtn {
     display: none;
   }

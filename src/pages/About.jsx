@@ -1,14 +1,16 @@
+import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Building2, Compass, PackageCheck } from 'lucide-react';
 import PageHero from '../components/sections/PageHero';
 import SafeImage from '../components/ui/SafeImage';
 import Button from '../components/ui/Button';
 import WhatsAppButton from '../components/ui/WhatsAppButton';
-import WhatsAppCTA from '../components/sections/WhatsAppCTA';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 import FadeUp from '../components/animations/FadeUp';
 import ParallaxImage from '../components/animations/ParallaxImage';
 import { company } from '../data/company';
+
+const WhatsAppCTA = lazy(() => import('../components/sections/WhatsAppCTA'));
 
 export default function About() {
   return (
@@ -123,7 +125,9 @@ export default function About() {
         </div>
       </section>
 
-      <WhatsAppCTA />
+      <Suspense fallback={null}>
+        <WhatsAppCTA />
+      </Suspense>
     </>
   );
 }

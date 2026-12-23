@@ -1,12 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { FileText } from 'lucide-react';
 import PageHero from '../components/sections/PageHero';
-import ExportWorkflow from '../components/sections/ExportWorkflow';
-import WhatsAppCTA from '../components/sections/WhatsAppCTA';
 import WhatsAppButton from '../components/ui/WhatsAppButton';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 import Stagger from '../components/animations/Stagger';
 import { exportServicesList } from '../data/exportSteps';
+
+const ExportWorkflow = lazy(() => import('../components/sections/ExportWorkflow'));
+const WhatsAppCTA = lazy(() => import('../components/sections/WhatsAppCTA'));
 
 export default function QualityExport() {
   return (
@@ -80,12 +82,14 @@ export default function QualityExport() {
 
       <div className="leaf-rule" />
 
-      <ExportWorkflow />
+      <Suspense fallback={null}>
+        <ExportWorkflow />
 
-      <WhatsAppCTA
-        title="Need Export Packaging or Documentation Details?"
-        description="Reach out to our Mumbai Head Office desk for lot-specific specifications and export coordination."
-      />
+        <WhatsAppCTA
+          title="Need Export Packaging or Documentation Details?"
+          description="Reach out to our Mumbai Head Office desk for lot-specific specifications and export coordination."
+        />
+      </Suspense>
     </>
   );
 }

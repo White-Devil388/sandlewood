@@ -10,6 +10,7 @@ export const subFilters = [
   { id: 'logs', label: 'Logs' },
   { id: 'powder', label: 'Powder' },
   { id: 'chips', label: 'Chips & Flakes' },
+  { id: 'mala', label: 'Mala' },
   { id: 'oil', label: 'Oil' },
   { id: 'resin', label: 'Resin' },
   { id: 'bakhoor', label: 'Bakhoor' },

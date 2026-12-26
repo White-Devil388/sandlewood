@@ -348,32 +348,4 @@ export const products = [
     priceLabel: 'Price on Request',
     availabilityNote: 'Confirm availability with our team',
   },
-  {
-    id: 'b2b-export-sample-kit',
-    slug: 'b2b-export-sample-kit',
-    category: 'essential-oils',
-    division: 'export-samples',
-    type: 'oil',
-    categoryLabel: 'B2B Sample Kit',
-    name: 'Sandalwood & Oud B2B Sample Kit',
-    botanicalName: 'Santalum album · Aquilaria malaccensis',
-    shortDescription:
-      'Curated B2B evaluation kit with essential oil vials, wood chips, and powder samples for qualified buyers.',
-    description:
-      'Worldwide sample dispatch kit prepared for international importers, perfumery houses, and wholesale buyers to evaluate aroma and material texture prior to bulk ordering.',
-    applications: [
-      'Buyer quality evaluation',
-      'Perfumery testing',
-      'Pre-shipment approval',
-    ],
-    grade: 'Sample evaluation kit (confirm contents with our team)',
-    packaging: ['3ml / 10ml sample vials + sealed sample pouches'],
-    moq: '1 Sample Kit',
-    image: '/images/distillation.jpg',
-    gallery: ['/images/distillation.jpg', '/images/white-sandalwood-oil.jpg'],
-    featured: true,
-    badge: 'Worldwide Sample Dispatch',
-    priceLabel: 'Price on Request',
-    availabilityNote: 'Confirm availability with our team',
-  },
 ];

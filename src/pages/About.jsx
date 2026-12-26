@@ -2,17 +2,18 @@ import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Building2, Compass, PackageCheck } from 'lucide-react';
 import PageHero from '../components/sections/PageHero';
-import SafeImage from '../components/ui/SafeImage';
 import Button from '../components/ui/Button';
 import WhatsAppButton from '../components/ui/WhatsAppButton';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 import FadeUp from '../components/animations/FadeUp';
-import ParallaxImage from '../components/animations/ParallaxImage';
+import { useReducedMotion } from '../components/animations/useReducedMotion';
 import { company } from '../data/company';
 
 const WhatsAppCTA = lazy(() => import('../components/sections/WhatsAppCTA'));
 
 export default function About() {
+  const reduced = useReducedMotion();
+
   return (
     <>
       <Helmet>
@@ -37,21 +38,33 @@ export default function About() {
 
           <div className="grid-2" style={{ alignItems: 'center' }}>
             <FadeUp>
-              <ParallaxImage
+              <div
                 style={{
                   borderRadius: 'var(--radius-card)',
+                  overflow: 'hidden',
                   border: '1px solid var(--leaf-border)',
                   boxShadow: 'var(--card-shadow)',
+                  background: 'var(--forest-deep)',
+                  aspectRatio: '16 / 10',
                 }}
               >
-                <SafeImage
-                  src="/images/sk-banner.jpg"
-                  alt="SK GLOBAL EXPORTS Sandalwood and Oud collection"
-                  label="SK GLOBAL EXPORTS"
-                  style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
-                  loading="eager"
+                <video
+                  src="/videos/hero-precious-woods.mp4"
+                  poster="/images/sk-banner.jpg"
+                  autoPlay={!reduced}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="SK GLOBAL EXPORTS showcase video"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
                 />
-              </ParallaxImage>
+              </div>
             </FadeUp>
 
             <FadeUp delay={0.08}>

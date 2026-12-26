@@ -79,7 +79,7 @@ export default function Products() {
     nextPage,
     prevPage,
     resetPage,
-  } = usePagination(filteredProducts, 6);
+  } = usePagination(filteredProducts, 9);
 
   const {
     visibleItems: infiniteItems,
@@ -87,7 +87,7 @@ export default function Products() {
     loadMore: loadMoreInfinite,
     reset: resetInfinite,
     sentinelRef,
-  } = useInfiniteScroll(filteredProducts, 6);
+  } = useInfiniteScroll(filteredProducts, 9);
 
   const displayedProducts = viewMode === 'infinite' ? infiniteItems : paginatedItems;
 

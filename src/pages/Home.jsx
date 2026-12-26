@@ -82,8 +82,8 @@ export default function Home() {
 
   const visibleProducts = useMemo(() => {
     return activeTab === 'featured'
-      ? products.filter((p) => p.featured).slice(0, 6)
-      : products.filter((p) => p.category === activeTab).slice(0, 6);
+      ? products.filter((p) => p.featured).slice(0, 9)
+      : products.filter((p) => p.category === activeTab).slice(0, 9);
   }, [activeTab]);
 
   const handleViewDetails = useCallback((product, triggerEl) => {

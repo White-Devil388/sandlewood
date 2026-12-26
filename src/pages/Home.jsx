@@ -18,8 +18,8 @@ import ProductCard from '../components/ui/ProductCard';
 import SafeImage from '../components/ui/SafeImage';
 import Button from '../components/ui/Button';
 import FadeUp from '../components/animations/FadeUp';
-import ParallaxImage from '../components/animations/ParallaxImage';
 import Stagger from '../components/animations/Stagger';
+import { useReducedMotion } from '../components/animations/useReducedMotion';
 import { products } from '../data/products';
 import { company } from '../data/company';
 import { galleryItems } from '../data/gallery';
@@ -59,12 +59,6 @@ const bentoTiles = [
     image: '/images/white-sandalwood-oil.jpg',
   },
   {
-    id: 'bento-5',
-    variant: 'image',
-    title: 'export enquiry assistance',
-    image: '/images/distillation.jpg',
-  },
-  {
     id: 'bento-6',
     variant: 'text',
     title: 'Agarwood / Oud Range',
@@ -81,6 +75,7 @@ const homeTabs = [
 ];
 
 export default function Home() {
+  const reduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState('featured');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const triggerRef = useRef(null);
@@ -308,20 +303,33 @@ export default function Home() {
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center' }}>
             <FadeUp>
-              <ParallaxImage
+              <div
                 style={{
                   borderRadius: 'var(--radius-card)',
+                  overflow: 'hidden',
                   border: '1px solid var(--leaf-border)',
                   boxShadow: 'var(--card-shadow)',
+                  background: 'var(--forest-deep)',
+                  aspectRatio: '16 / 9',
                 }}
               >
-                <SafeImage
-                  src="/images/plantation-kolhapur.jpg"
-                  alt="Kolhapur Sandalwood plantation estate"
-                  label="Kolhapur Plantation Estate"
-                  style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
+                <video
+                  src="/videos/plantation-aerial.mp4"
+                  poster="/images/plantation-kolhapur.jpg"
+                  autoPlay={!reduced}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Aerial view of Sandalwood plantation"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
                 />
-              </ParallaxImage>
+              </div>
             </FadeUp>
 
             <FadeUp delay={0.08}>

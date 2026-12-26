@@ -31,13 +31,6 @@ export const galleryItems = [
     image: '/images/white-sandalwood-oil.jpg',
   },
   {
-    id: 'gal-4',
-    title: 'Artisanal Distillation Setup',
-    category: 'Essential Oil Distillation',
-    caption: 'Traditional copper-vessel distillation craft for pure sandalwood and oud oils.',
-    image: '/images/distillation.jpg',
-  },
-  {
     id: 'gal-5',
     title: 'Agarwood Oud Oil Tola & Bottles',
     category: 'Agarwood / Oud',
